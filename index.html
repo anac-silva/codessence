@@ -178,19 +178,20 @@ input,textarea{font-family:inherit}
       <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
         <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.18em; color: #7775F8">CONTATO</span>
         <h2 style="margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1">Vamos tirar sua ideia do papel?</h2>
-        <p style="margin: 0; font-size: 17px; color: #B4B3D2; line-height: 1.6">Mande uma mensagem pelo formulário ou pelos canais abaixo.</p>
-        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px; font-size: 16px">
-          <a href="mailto:[SEU EMAIL]">[SEU EMAIL]</a>
-          <a href="[LINK INSTAGRAM]">Instagram</a>
-          <a href="[LINK LINKEDIN]">LinkedIn</a>
-          <a href="[LINK GITHUB]">GitHub</a>
-        </div>
+        <p style="margin: 0; font-size: 17px; color: #B4B3D2; line-height: 1.6">Mande uma mensagem pelo formulário ou fale comigo direto no WhatsApp.</p>
+        <a href="https://wa.me/5518998219709?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Codessence." target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 12px; display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: #06210F; padding: 14px 22px; border-radius: 12px; font-weight: 700; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06210F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"></path><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.6l1.1-1.1 1.9.8-.4 1.7c-3.9.2-7.2-3-7-6.9l1.7-.4.8 1.9z"></path></svg>Conversar no WhatsApp</a>
       </div>
-      <form style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">
-        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #E2E1F7">Nome<input type="text" placeholder="Seu nome" style="background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 12px; padding: 14px 16px; color: #F3F2FF; font-size: 16px"></label>
-        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #E2E1F7">E-mail<input type="email" placeholder="voce@email.com" style="background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 12px; padding: 14px 16px; color: #F3F2FF; font-size: 16px"></label>
-        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #E2E1F7">Mensagem<textarea rows="4" placeholder="Conte um pouco sobre o que você precisa" style="background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 12px; padding: 14px 16px; color: #F3F2FF; font-size: 16px; resize: vertical"></textarea></label>
-        <button type="button" style="align-self: flex-start; background: #7775F8; color: #090A12; border: 0; padding: 16px 28px; border-radius: 12px; font-weight: 700; font-size: 16px; font-family: inherit; cursor: pointer">Enviar mensagem</button>
+      <form action="https://formsubmit.co/anacarolinamerloti@gmail.com" method="POST" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px">
+        <input type="hidden" name="_subject" value="Nova mensagem pelo site da Codessence">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://anac-silva.github.io/codessence/?enviado=1#contato">
+        <input type="text" name="_honey" style="display: none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #E2E1F7">Nome<input type="text" name="nome" required placeholder="Seu nome" style="background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 12px; padding: 14px 16px; color: #F3F2FF; font-size: 16px"></label>
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #E2E1F7">E-mail<input type="email" name="email" required placeholder="voce@email.com" style="background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 12px; padding: 14px 16px; color: #F3F2FF; font-size: 16px"></label>
+        <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #E2E1F7">Mensagem<textarea name="mensagem" required rows="4" placeholder="Conte um pouco sobre o que você precisa" style="background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 12px; padding: 14px 16px; color: #F3F2FF; font-size: 16px; resize: vertical"></textarea></label>
+        <button type="submit" style="align-self: flex-start; background: #7775F8; color: #090A12; border: 0; padding: 16px 28px; border-radius: 12px; font-weight: 700; font-size: 16px; font-family: inherit; cursor: pointer">Enviar mensagem</button>
+        <p id="enviado" hidden style="margin: 0; padding: 14px 16px; border-radius: 12px; background: #16332A; color: #9BE7C4; font-size: 15px">Mensagem enviada! Vou responder em breve.</p>
       </form>
     </div>
   </section>
@@ -204,5 +205,6 @@ input,textarea{font-family:inherit}
     </div>
   </footer>
 </div>
+<script>if(location.search.indexOf("enviado=1")>-1){var e=document.getElementById("enviado");if(e)e.hidden=false;}</script>
 </body>
 </html>
