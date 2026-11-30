@@ -13,38 +13,7 @@ html{scroll-behavior:smooth}body{margin:0;background:#090A12}
 a{color:#A6A4FF;text-decoration:none}a:hover{color:#F3F2FF}
 input,textarea{font-family:inherit}
 </style>
-<style id="motion">
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.15)}}
-@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,-30px) scale(1.1)}}
-@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
-@keyframes blink{50%{opacity:0}}
-.hero-wrap{position:relative;overflow-x:clip}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;pointer-events:none;z-index:0}
-.orb.a{width:520px;height:520px;background:#5B59E6;top:-160px;left:-120px;animation:drift1 14s ease-in-out infinite}
-.orb.b{width:420px;height:420px;background:#8E8CFF;bottom:-80px;right:-140px;opacity:.32;animation:drift2 16s ease-in-out infinite}
-.grid-bg{position:absolute;inset:0;z-index:0;opacity:.35;background-image:linear-gradient(#1E2038 1px,transparent 1px),linear-gradient(90deg,#1E2038 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
-#inicio{position:relative;z-index:1}
-#inicio>*{opacity:0;animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards}
-#inicio>*:nth-child(1){animation-delay:.05s}#inicio>*:nth-child(2){animation-delay:.18s}#inicio>*:nth-child(3){animation-delay:.32s}#inicio>*:nth-child(4){animation-delay:.46s}
-.grad{background:linear-gradient(90deg,#A6A4FF,#7775F8,#C9C8FF,#A6A4FF);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shimmer 6s linear infinite}
-.rot{color:#F3F2FF;font-weight:700}.caret{display:inline-block;width:2px;height:1em;background:#A6A4FF;margin-left:3px;vertical-align:-2px;animation:blink 1s step-end infinite}
-header.sticky{position:sticky;top:0;z-index:20;transition:background .3s,backdrop-filter .3s}
-header.sticky.scrolled{background:rgba(9,10,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.phone-float{animation:float 5s ease-in-out infinite}
-.tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.slides{position:relative}.slides img{transition:opacity .9s ease}.slides img+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}.dots span{width:7px;height:7px;border-radius:9px;background:#34366A;transition:all .4s}.dots span.on{width:22px;background:#7775F8}
-a,button{transition:transform .25s,box-shadow .25s,background .25s}
-a[style*="background: #7775F8"]:hover,button[style*="background: #7775F8"]:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(119,117,248,.45)}
-a[href*="wa.me"][style*="#25D366"]{animation:pulse 2.4s infinite}
-article{transition:border-color .4s,box-shadow .4s}article:hover{border-color:#3A3C7A!important;box-shadow:0 0 0 1px #3A3C7A,0 30px 80px rgba(119,117,248,.12)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#inicio>*,.reveal{opacity:1!important;transform:none!important}}
-</style>
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <div style="font-family: Manrope, Inter, system-ui, sans-serif; background: #090A12; color: #F3F2FF; min-height: 100vh">
@@ -107,10 +76,11 @@ article{transition:border-color .4s,box-shadow .4s}article:hover{border-color:#3
           <div style="position: relative; padding: 24px 0 40px 0">
 <div style="width: 84%"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);">
 <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1A1C33; border-bottom: 1px solid #2B2D52"><span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span></span><span style="flex: 1; min-width: 0; background: #0E0F1C; border-radius: 8px; padding: 5px 12px; font-size: 12px; color: #8F8EB3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">meu-financeiro-chi-tawny.vercel.app</span></div>
-<img loading="lazy" src="fin-w1.webp" alt="Organização Financeira na versão web" style="display: block; width: 100%; height: auto">
+<img src="fin-w1.webp" alt="Organização Financeira na versão web" style="display: block; width: 100%; height: auto">
 </figure></div>
-<div style="position: absolute; right: 0; bottom: 0; width: 25%; max-width: 190px"><figure style="margin: 0; background: #000; border: 8px solid #0B0B10; border-radius: 34px; overflow: hidden; aspect-ratio: 390 / 800; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; transform: rotate(4deg);">
-<img loading="lazy" src="fin-m1.webp" alt="Versão mobile do Organização Financeira" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
+<div style="position: absolute; right: 0; bottom: 0; width: 25%; max-width: 190px"><figure class="phone" style="margin: 0; background: #0B0B10; padding: 12px 9px 14px; border-radius: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; transform: rotate(4deg);">
+<div aria-hidden="true" style="width: 54px; height: 5px; border-radius: 9px; background: #2A2C46; margin: 0 auto 9px"></div>
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 390 / 800; background: #000"><img src="fin-m1.webp" alt="Versão mobile do Organização Financeira" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top"></div>
 </figure></div>
 </div>
         </div>
@@ -137,10 +107,11 @@ article{transition:border-color .4s,box-shadow .4s}article:hover{border-color:#3
           <div style="position: relative; padding: 24px 0 40px 0">
 <div style="width: 84%"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);">
 <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1A1C33; border-bottom: 1px solid #2B2D52"><span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span></span><span style="flex: 1; min-width: 0; background: #0E0F1C; border-radius: 8px; padding: 5px 12px; font-size: 12px; color: #8F8EB3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">treinos-app-alpha.vercel.app</span></div>
-<img loading="lazy" src="tre-w1.webp" alt="Treinos na versão web" style="display: block; width: 100%; height: auto">
+<img src="tre-w1.webp" alt="Treinos na versão web" style="display: block; width: 100%; height: auto">
 </figure></div>
-<div style="position: absolute; right: 0; bottom: 0; width: 25%; max-width: 190px"><figure style="margin: 0; background: #000; border: 8px solid #0B0B10; border-radius: 34px; overflow: hidden; aspect-ratio: 390 / 800; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; transform: rotate(4deg);">
-<img loading="lazy" src="tre-m1.webp" alt="Versão mobile do Treinos" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
+<div style="position: absolute; right: 0; bottom: 0; width: 25%; max-width: 190px"><figure class="phone" style="margin: 0; background: #0B0B10; padding: 12px 9px 14px; border-radius: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; transform: rotate(4deg);">
+<div aria-hidden="true" style="width: 54px; height: 5px; border-radius: 9px; background: #2A2C46; margin: 0 auto 9px"></div>
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 390 / 800; background: #000"><img src="tre-m1.webp" alt="Versão mobile do Treinos" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top"></div>
 </figure></div>
 </div>
         </div>
@@ -154,10 +125,10 @@ article{transition:border-color .4s,box-shadow .4s}article:hover{border-color:#3
             <span style="font-size: 14px; font-weight: 700; color: #7775F8; letter-spacing: 0.12em">03 · ESTUDOS</span>
           </div>
           <h3 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.025em">Painel de Estudos</h3>
-          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #B4B3D2">Um organizador que transforma metas grandes em passos pequenos: horas do dia e da semana, micro-atividades que valem % e o avanço de cada trilha, do primeiro conteúdo ao último nível.</p>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #B4B3D2">Monte a sua própria trilha de estudos — qualquer assunto, do seu jeito — cadastre as atividades e acompanhe a evolução em horas e em porcentagem.</p>
           <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: #E2E1F7">
             <li style="display: flex; gap: 12px"><span style="color: #A6A4FF">✓</span>Início com objetivo do dia, calendário e gráfico dos últimos 14 dias</li>
-            <li style="display: flex; gap: 12px"><span style="color: #A6A4FF">✓</span>Trilhas prontas: Desenvolvimento (5 meses) e Inglês (A1 a C2)</li>
+            <li style="display: flex; gap: 12px"><span style="color: #A6A4FF">✓</span>Monte sua trilha: assuntos, etapas, módulos e atividades</li>
             <li style="display: flex; gap: 12px"><span style="color: #A6A4FF">✓</span>Checklist de micro-atividades e requisitos para aprovar cada módulo</li>
             <li style="display: flex; gap: 12px"><span style="color: #A6A4FF">✓</span>Modo foco com ciclos de 25 min e criação de novos assuntos</li>
           </ul>
@@ -167,10 +138,11 @@ article{transition:border-color .4s,box-shadow .4s}article:hover{border-color:#3
           <div style="position: relative; padding: 24px 0 40px 0">
 <div style="width: 84%"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);">
 <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1A1C33; border-bottom: 1px solid #2B2D52"><span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span></span><span style="flex: 1; min-width: 0; background: #0E0F1C; border-radius: 8px; padding: 5px 12px; font-size: 12px; color: #8F8EB3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">painel-estudos-five.vercel.app</span></div>
-<img loading="lazy" src="est-w1.webp" alt="Painel de Estudos na versão web" style="display: block; width: 100%; height: auto">
+<img src="est-w1.webp" alt="Painel de Estudos na versão web" style="display: block; width: 100%; height: auto">
 </figure></div>
-<div style="position: absolute; right: 0; bottom: 0; width: 25%; max-width: 190px"><figure style="margin: 0; background: #000; border: 8px solid #0B0B10; border-radius: 34px; overflow: hidden; aspect-ratio: 390 / 800; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; transform: rotate(4deg);">
-<img loading="lazy" src="est-m1.webp" alt="Versão mobile do Painel de Estudos" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
+<div style="position: absolute; right: 0; bottom: 0; width: 25%; max-width: 190px"><figure class="phone" style="margin: 0; background: #0B0B10; padding: 12px 9px 14px; border-radius: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; transform: rotate(4deg);">
+<div aria-hidden="true" style="width: 54px; height: 5px; border-radius: 9px; background: #2A2C46; margin: 0 auto 9px"></div>
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 390 / 800; background: #000"><img src="est-m1.webp" alt="Versão mobile do Painel de Estudos" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top"></div>
 </figure></div>
 </div>
         </div>
@@ -237,32 +209,7 @@ article{transition:border-color .4s,box-shadow .4s}article:hover{border-color:#3
     </div>
   </footer>
 </div>
+<script src="motion.js" defer></script>
 <script>if(location.search.indexOf("enviado=1")>-1){var e=document.getElementById("enviado");if(e)e.hidden=false;}</script>
-<script>
-(function(){
-var hero=document.getElementById('inicio');
-var wrap=document.createElement('div');wrap.className='hero-wrap';hero.parentNode.insertBefore(wrap,hero);
-wrap.innerHTML='<div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div>';wrap.appendChild(hero);
-var g=hero.querySelector('h1 span');if(g)g.classList.add('grad');
-var p=hero.querySelector('p');var words=['organizar suas finanças','acompanhar seus treinos','manter seus estudos em dia','ganhar produtividade'];
-if(p){p.innerHTML='Aplicativos e ferramentas modernas para <span class="rot"></span><span class="caret"></span>';var el=p.querySelector('.rot'),wi=0,ci=0,del=false;
-(function tick(){var w=words[wi];el.textContent=w.slice(0,ci);if(!del&&ci<w.length){ci++;setTimeout(tick,55)}else if(!del){del=true;setTimeout(tick,1800)}else if(ci>0){ci--;setTimeout(tick,28)}else{del=false;wi=(wi+1)%words.length;setTimeout(tick,300)}})();}
-var hd=document.querySelector('header');hd.classList.add('sticky');addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>20)},{passive:true});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-document.querySelectorAll('#projetos article, #projetos > div:first-child, #sobre > div, #contato > div').forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(el.tagName==='ARTICLE'?0:(i%2)*0.12)+'s';io.observe(el)});
-var sets={'fin-w1':['fin-w1','fin-w2','fin-w3'],'tre-w1':['tre-w1','tre-p1','tre-w3'],'est-w1':['est-w1','est-w4','est-w6']};
-document.querySelectorAll('#projetos article').forEach(function(a){
- var ph=a.querySelector('figure[style*="aspect-ratio: 390"]');if(ph)ph.parentNode.classList.add('phone-float');
- var fig=a.querySelector('figure');var img=fig&&fig.querySelector('img');if(!img)return;var key=(img.getAttribute('src')||'').replace('.webp','');var list=sets[key];
- var box=fig.parentNode;box.classList.add('tilt');
- a.addEventListener('mousemove',function(ev){var r=a.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;box.style.transform='perspective(1200px) rotateY('+(x*6)+'deg) rotateX('+(-y*5)+'deg)'});
- a.addEventListener('mouseleave',function(){box.style.transform=''});
- if(!list)return;var holder=document.createElement('div');holder.className='slides';img.parentNode.insertBefore(holder,img);holder.appendChild(img);
- var imgs=[img];list.slice(1).forEach(function(k){var i2=document.createElement('img');i2.src=k+'.webp';i2.alt='';i2.style.opacity=0;holder.appendChild(i2);imgs.push(i2)});
- var dots=document.createElement('div');dots.className='dots';imgs.forEach(function(_,i){var d=document.createElement('span');if(!i)d.className='on';dots.appendChild(d)});fig.parentNode.appendChild(dots);
- var cur=0;setInterval(function(){var n=(cur+1)%imgs.length;imgs[n].style.opacity=1;if(cur)imgs[cur].style.opacity=0;else imgs[0].style.opacity=0;cur=n;dots.querySelectorAll('span').forEach(function(d,i){d.className=i===cur?'on':''})},3500);
-});
-})();
-</script>
 </body>
 </html>

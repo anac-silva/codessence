@@ -12,28 +12,7 @@
 html{scroll-behavior:smooth}body{margin:0;background:#090A12}
 a{color:#A6A4FF;text-decoration:none}a:hover{color:#F3F2FF}
 </style>
-<style id="motion">
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.15)}}
-@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,-30px) scale(1.1)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.hero-wrap{position:relative;overflow-x:clip}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;pointer-events:none;z-index:0}
-.orb.a{width:480px;height:480px;background:#5B59E6;top:-180px;left:-140px;animation:drift1 14s ease-in-out infinite}
-.orb.b{width:380px;height:380px;background:#8E8CFF;top:40px;right:-160px;opacity:.28;animation:drift2 16s ease-in-out infinite}
-.hero-in{position:relative;z-index:1}
-.hero-in>*{opacity:0;animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards}
-.hero-in>*:nth-child(1){animation-delay:.05s}.hero-in>*:nth-child(2){animation-delay:.15s}.hero-in>*:nth-child(3){animation-delay:.27s}.hero-in>*:nth-child(4){animation-delay:.39s}.hero-in>*:nth-child(5){animation-delay:.5s}
-header.sticky{position:sticky;top:0;z-index:20;transition:background .3s}
-header.sticky.scrolled{background:rgba(9,10,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.phone-float{animation:float 5s ease-in-out infinite}
-.zoom-fig{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.zoom-fig:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px #3A3C7A}
-a,button{transition:transform .25s,box-shadow .25s,background .25s}
-a[style*="background: #7775F8"]:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(119,117,248,.45)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero-in>*,.reveal{opacity:1!important;transform:none!important}}
-</style>
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <div style="font-family: Manrope, Inter, system-ui, sans-serif; background: #090A12; color: #F3F2FF; min-height: 100vh">
@@ -57,25 +36,34 @@ a[style*="background: #7775F8"]:hover{transform:translateY(-2px);box-shadow:0 10
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #7775F8">NO COMPUTADOR</span><h2 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.025em">Telas da versão web</h2></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 32px"><div style="display: flex; flex-direction: column; gap: 12px"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden;">
 <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1A1C33; border-bottom: 1px solid #2B2D52"><span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span></span><span style="flex: 1; min-width: 0; background: #0E0F1C; border-radius: 8px; padding: 5px 12px; font-size: 12px; color: #8F8EB3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">meu-financeiro-chi-tawny.vercel.app</span></div>
-<img loading="lazy" src="fin-w1.webp" alt="Início — Saldo final do mês, o que já foi pago e o que ainda falta." style="display: block; width: 100%; height: auto">
-</figure><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4B3D2"><strong style="color: #F3F2FF">Início</strong> · Saldo final do mês, o que já foi pago e o que ainda falta.</p></div><div style="display: flex; flex-direction: column; gap: 12px"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden;">
+<img src="fin-w1.webp" alt="Início — Como o mês termina: saldo previsto, o que já foi pago, o que falta e para onde vai o dinheiro." style="display: block; width: 100%; height: auto">
+</figure><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4B3D2"><strong style="color: #F3F2FF">Início</strong> · Como o mês termina: saldo previsto, o que já foi pago, o que falta e para onde vai o dinheiro.</p></div><div style="display: flex; flex-direction: column; gap: 12px"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden;">
 <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1A1C33; border-bottom: 1px solid #2B2D52"><span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span></span><span style="flex: 1; min-width: 0; background: #0E0F1C; border-radius: 8px; padding: 5px 12px; font-size: 12px; color: #8F8EB3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">meu-financeiro-chi-tawny.vercel.app</span></div>
-<img loading="lazy" src="fin-w2.webp" alt="Visão geral — Resumo por conta, reserva e meses de fôlego." style="display: block; width: 100%; height: auto">
-</figure><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4B3D2"><strong style="color: #F3F2FF">Visão geral</strong> · Resumo por conta, reserva e meses de fôlego.</p></div><div style="display: flex; flex-direction: column; gap: 12px"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden;">
+<img src="fin-w2.webp" alt="Visão geral — Saldo, entradas e saídas de cada conta e caixinha, e quantos meses de fôlego você tem." style="display: block; width: 100%; height: auto">
+</figure><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4B3D2"><strong style="color: #F3F2FF">Visão geral</strong> · Saldo, entradas e saídas de cada conta e caixinha, e quantos meses de fôlego você tem.</p></div><div style="display: flex; flex-direction: column; gap: 12px"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden;">
 <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1A1C33; border-bottom: 1px solid #2B2D52"><span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span></span><span style="flex: 1; min-width: 0; background: #0E0F1C; border-radius: 8px; padding: 5px 12px; font-size: 12px; color: #8F8EB3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">meu-financeiro-chi-tawny.vercel.app</span></div>
-<img loading="lazy" src="fin-w3.webp" alt="Movimentações — Lançamentos do mês com filtros por categoria, conta e status." style="display: block; width: 100%; height: auto">
-</figure><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4B3D2"><strong style="color: #F3F2FF">Movimentações</strong> · Lançamentos do mês com filtros por categoria, conta e status.</p></div></div>
+<img src="fin-w3.webp" alt="Movimentações — Contas e caixinhas com a variação do mês e os botões para lançar entradas e saídas." style="display: block; width: 100%; height: auto">
+</figure><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4B3D2"><strong style="color: #F3F2FF">Movimentações</strong> · Contas e caixinhas com a variação do mês e os botões para lançar entradas e saídas.</p></div><div style="display: flex; flex-direction: column; gap: 12px"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden;">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1A1C33; border-bottom: 1px solid #2B2D52"><span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span></span><span style="flex: 1; min-width: 0; background: #0E0F1C; border-radius: 8px; padding: 5px 12px; font-size: 12px; color: #8F8EB3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">meu-financeiro-chi-tawny.vercel.app</span></div>
+<img src="fin-w4.webp" alt="Lançamentos do mês — Todas as entradas e saídas com categoria, conta, parcela, vencimento e status." style="display: block; width: 100%; height: auto">
+</figure><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4B3D2"><strong style="color: #F3F2FF">Lançamentos do mês</strong> · Todas as entradas e saídas com categoria, conta, parcela, vencimento e status.</p></div><div style="display: flex; flex-direction: column; gap: 12px"><figure style="margin: 0; background: #0E0F1C; border: 1px solid #2B2D52; border-radius: 14px; overflow: hidden;">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #1A1C33; border-bottom: 1px solid #2B2D52"><span style="display: flex; gap: 6px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span><span style="width: 10px; height: 10px; border-radius: 999px; background: #3A3C66"></span></span><span style="flex: 1; min-width: 0; background: #0E0F1C; border-radius: 8px; padding: 5px 12px; font-size: 12px; color: #8F8EB3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">meu-financeiro-chi-tawny.vercel.app</span></div>
+<img src="fin-w5.webp" alt="Nova saída — Lançamento com conta, categoria, valor, parcela, competência e vencimento." style="display: block; width: 100%; height: auto">
+</figure><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B4B3D2"><strong style="color: #F3F2FF">Nova saída</strong> · Lançamento com conta, categoria, valor, parcela, competência e vencimento.</p></div></div>
 </section>
 <section style="background: #0E0F1C; border-top: 1px solid #1E2038; border-bottom: 1px solid #1E2038">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; color: #7775F8">NO CELULAR</span><h2 style="margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.025em">Telas da versão mobile</h2></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 48px"><div style="flex: 0 1 240px; min-width: 200px; display: flex; flex-direction: column; gap: 16px; align-items: center"><figure style="margin: 0; background: #000; border: 8px solid #0B0B10; border-radius: 34px; overflow: hidden; aspect-ratio: 390 / 800; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; width: 100%; box-sizing: border-box;">
-<img loading="lazy" src="fin-m1.webp" alt="Início no celular" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
-</figure><p style="margin: 0; font-size: 15px; color: #B4B3D2; text-align: center">Início no celular</p></div><div style="flex: 0 1 240px; min-width: 200px; display: flex; flex-direction: column; gap: 16px; align-items: center"><figure style="margin: 0; background: #000; border: 8px solid #0B0B10; border-radius: 34px; overflow: hidden; aspect-ratio: 390 / 800; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; width: 100%; box-sizing: border-box;">
-<img loading="lazy" src="fin-m2.webp" alt="Contas a pagar e categorias" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
-</figure><p style="margin: 0; font-size: 15px; color: #B4B3D2; text-align: center">Contas a pagar e categorias</p></div><div style="flex: 0 1 240px; min-width: 200px; display: flex; flex-direction: column; gap: 16px; align-items: center"><figure style="margin: 0; background: #000; border: 8px solid #0B0B10; border-radius: 34px; overflow: hidden; aspect-ratio: 390 / 800; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; width: 100%; box-sizing: border-box;">
-<img loading="lazy" src="fin-m3.webp" alt="Visão geral por conta" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top">
-</figure><p style="margin: 0; font-size: 15px; color: #B4B3D2; text-align: center">Visão geral por conta</p></div></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 48px"><div style="flex: 0 1 240px; min-width: 200px; display: flex; flex-direction: column; gap: 16px; align-items: center"><figure class="phone" style="margin: 0; background: #0B0B10; padding: 12px 9px 14px; border-radius: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; width: 100%; box-sizing: border-box;">
+<div aria-hidden="true" style="width: 54px; height: 5px; border-radius: 9px; background: #2A2C46; margin: 0 auto 9px"></div>
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 390 / 800; background: #000"><img src="fin-m1.webp" alt="Saldo do mês no celular" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top"></div>
+</figure><p style="margin: 0; font-size: 15px; color: #B4B3D2; text-align: center">Saldo do mês no celular</p></div><div style="flex: 0 1 240px; min-width: 200px; display: flex; flex-direction: column; gap: 16px; align-items: center"><figure class="phone" style="margin: 0; background: #0B0B10; padding: 12px 9px 14px; border-radius: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; width: 100%; box-sizing: border-box;">
+<div aria-hidden="true" style="width: 54px; height: 5px; border-radius: 9px; background: #2A2C46; margin: 0 auto 9px"></div>
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 390 / 800; background: #000"><img src="fin-m2.webp" alt="Contas e categorias" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top"></div>
+</figure><p style="margin: 0; font-size: 15px; color: #B4B3D2; text-align: center">Contas e categorias</p></div><div style="flex: 0 1 240px; min-width: 200px; display: flex; flex-direction: column; gap: 16px; align-items: center"><figure class="phone" style="margin: 0; background: #0B0B10; padding: 12px 9px 14px; border-radius: 38px; box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px #3A3C66; width: 100%; box-sizing: border-box;">
+<div aria-hidden="true" style="width: 54px; height: 5px; border-radius: 9px; background: #2A2C46; margin: 0 auto 9px"></div>
+<div style="border-radius: 24px; overflow: hidden; aspect-ratio: 390 / 800; background: #000"><img src="fin-m3.webp" alt="Contas e caixinhas" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: top"></div>
+</figure><p style="margin: 0; font-size: 15px; color: #B4B3D2; text-align: center">Contas e caixinhas</p></div></div>
 </div>
 </section>
 <section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
@@ -89,20 +77,6 @@ a[style*="background: #7775F8"]:hover{transform:translateY(-2px);box-shadow:0 10
 </div>
 </footer>
 </div>
-<script>
-(function(){
-var hero=document.querySelectorAll('section')[0];
-var wrap=document.createElement('div');wrap.className='hero-wrap';hero.parentNode.insertBefore(wrap,hero);
-wrap.innerHTML='<div class="orb a"></div><div class="orb b"></div>';wrap.appendChild(hero);hero.classList.add('hero-in');
-var hd=document.querySelector('header');hd.classList.add('sticky');addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>20)},{passive:true});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-var targets=[];document.querySelectorAll('section').forEach(function(s,i){if(i===0)return;var grids=s.querySelectorAll(':scope > div > div, :scope > div > div > div');
- s.querySelectorAll('h2').forEach(function(h){targets.push(h.parentNode)});
- s.querySelectorAll('[style*="display: grid"] > div, [style*="justify-content: center"] > div').forEach(function(c){targets.push(c)});});
-targets.forEach(function(el){if(el.classList.contains('reveal'))return;el.classList.add('reveal');var sib=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(sib%3,2)*0.1+'s';io.observe(el)});
-document.querySelectorAll('figure[style*="aspect-ratio: 390"]').forEach(function(f,i){f.style.animation='float 5s ease-in-out '+(i*0.6)+'s infinite'});
-document.querySelectorAll('figure:not([style*="aspect-ratio: 390"])').forEach(function(f){f.classList.add('zoom-fig')});
-})();
-</script>
+<script src="motion.js" defer></script>
 </body>
 </html>
