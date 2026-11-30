@@ -84,8 +84,8 @@
       var wimg = web.querySelector('img'); var key = (wimg.getAttribute('src') || '').slice(0, 3); var s = sets[key];
       var box = web.parentNode.parentNode; box.classList.add('tilt'); tilt(a, box);
       if (s) {
-        slides(wimg, s.w.map(function(k){ return {src: k + '.webp'}; }), {dotsParent: web.parentNode});
-        if (ph) { slides(ph.querySelector('img'), s.m.map(function(k){ return {src: k + '.webp'}; }), {every: 3500}); }
+        slides(wimg, s.w.map(function(k){ return {src: k + '.webp?v=1796077316'}; }), {dotsParent: web.parentNode});
+        if (ph) { slides(ph.querySelector('img'), s.m.map(function(k){ return {src: k + '.webp?v=1796077316'}; }), {every: 3500}); }
       }
       if (ph) ph.parentNode.classList.add('float');
     });
