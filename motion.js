@@ -1,5 +1,5 @@
 (function(){
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- fundo vivo no topo ----------
   var hero = document.getElementById('inicio') || document.querySelector('section');
@@ -46,6 +46,7 @@
   }
 
   function tilt(area, box){
+    if (calm) return;
     area.addEventListener('mousemove', function(ev){
       var r = area.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
       box.style.transform = 'perspective(1200px) rotateY(' + (x * 6) + 'deg) rotateX(' + (-y * 5) + 'deg)';
@@ -84,8 +85,8 @@
       var wimg = web.querySelector('img'); var key = (wimg.getAttribute('src') || '').slice(0, 3); var s = sets[key];
       var box = web.parentNode.parentNode; box.classList.add('tilt'); tilt(a, box);
       if (s) {
-        slides(wimg, s.w.map(function(k){ return {src: k + '.webp?v=1796077316'}; }), {dotsParent: web.parentNode});
-        if (ph) { slides(ph.querySelector('img'), s.m.map(function(k){ return {src: k + '.webp?v=1796077316'}; }), {every: 3500}); }
+        slides(wimg, s.w.map(function(k){ return {src: k + '.webp?v=1796148560'}; }), {dotsParent: web.parentNode});
+        if (ph) { slides(ph.querySelector('img'), s.m.map(function(k){ return {src: k + '.webp?v=1796148560'}; }), {every: 3500}); }
       }
       if (ph) ph.parentNode.classList.add('float');
     });

@@ -55,4 +55,4 @@ article{transition:border-color .4s,box-shadow .4s}
 article:hover{border-color:#3A3C7A!important;box-shadow:0 0 0 1px #3A3C7A,0 30px 80px rgba(119,117,248,.12)}
 
 @media (max-width:700px){.showcase .sc-web{width:100%}.showcase .sc-phone{position:relative;width:46%;margin:-60px 0 0 auto}.halo{width:620px;height:620px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero-in>*,.reveal{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.float{animation-duration:8s!important}.tilt{transition:none!important}a[href*="wa.me"][style*="#25D366"]{animation:none!important}}
